@@ -1,0 +1,7 @@
+enabled: true
+colors:
+  background: '#ffffff'
+  text: '#1a1a1a'
+  accent: '#1a1a1a'
+logo: []
+footer_text: ''

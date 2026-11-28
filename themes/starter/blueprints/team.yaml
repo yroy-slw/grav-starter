@@ -1,0 +1,44 @@
+# Page « équipe » : liste répétable de personnes (équivalent ACF repeater)
+title: Équipe
+extends@: default
+
+form:
+  fields:
+    tabs:
+      fields:
+        team:
+          type: tab
+          title: Équipe
+          ordering@: content
+          fields:
+            header.team:
+              type: list
+              style: vertical
+              label: Personnes
+              btnLabel: Ajouter une personne
+              collapsed: true
+              sort: true
+              fields:
+                .name:
+                  type: text
+                  label: Nom
+                  validate:
+                    required: true
+                .role:
+                  type: text
+                  label: Fonction
+                .photo:
+                  type: filepicker
+                  label: Photo
+                  folder: '@self'
+                  preview_images: true
+                  accept: ['.jpg', '.jpeg', '.png', '.webp']
+                .email:
+                  type: email
+                  label: E-mail
+                .phone:
+                  type: text
+                  label: Téléphone
+                .bio:
+                  type: markdown
+                  label: Biographie

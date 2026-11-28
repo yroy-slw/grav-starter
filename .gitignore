@@ -1,0 +1,25 @@
+# Ce dépôt = le dossier user/ de Grav. Le cœur de Grav (system/, vendor/...) n'est pas versionné.
+
+# Comptes et données : propres à chaque serveur, jamais dans Git
+/accounts/*
+!/accounts/.gitkeep
+!/accounts/.htaccess
+/data/*
+!/data/.gitkeep
+!/data/.htaccess
+
+# Secrets générés automatiquement par Grav et l'API
+/config/security-private.php
+/config/plugins/api-private.php
+/config/security.yaml
+*-private.php
+
+# Config par environnement contenant des secrets (SMTP, etc.) : préférer un fichier *.local.yaml ignoré
+/env/*/config/plugins/email.yaml
+
+# Médias lourds éventuels hors Git (décommenter si besoin)
+# /pages/**/*.mp4
+
+# Système
+.DS_Store
+node_modules/

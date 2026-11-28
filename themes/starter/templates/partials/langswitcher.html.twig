@@ -1,0 +1,15 @@
+{# Sélecteur de langue sans plugin : lien vers la traduction de la page si elle existe, sinon vers l'accueil de la langue #}
+{% set languages = grav.language.languages %}
+{% if languages|length > 1 %}
+{% set translated = page.translatedLanguages(true) %}
+<nav class="langswitcher" aria-label="{{ 'THEME_STARTER.LANGUAGES'|t }}">
+    <ul>
+    {% for code in languages %}
+        {% set route = translated[code] ?? null %}
+        {% set prefix = grav.language.getLanguageURLPrefix(code) %}
+        {% set href = uri.rootUrl ~ ((route and not page.home) ? prefix ~ route : (prefix ?: '/')) %}
+        <li><a href="{{ href }}" hreflang="{{ code }}" lang="{{ code }}"{% if code == grav.language.getActive %} aria-current="true"{% endif %}>{{ code|upper }}</a></li>
+    {% endfor %}
+    </ul>
+</nav>
+{% endif %}

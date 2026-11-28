@@ -1,0 +1,18 @@
+{% extends 'partials/base.html.twig' %}
+{# Liste de blocs titre + texte + lien (domaines, services, prestations...) : page.header.items #}
+{% block content %}
+<div class="container">
+    {{ page.content|raw }}
+    {% if page.header.items %}
+    <ul class="cards">
+        {% for item in page.header.items %}
+        <li class="cards__item">
+            <h2 class="cards__title">{{ item.title }}</h2>
+            {% if item.text %}<div class="cards__text">{{ item.text|markdown }}</div>{% endif %}
+            {% if item.link %}<p><a href="{{ item.link }}">{{ item.link_label ?: item.title }}</a></p>{% endif %}
+        </li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+</div>
+{% endblock %}

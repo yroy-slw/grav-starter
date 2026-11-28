@@ -1,0 +1,22 @@
+{% extends 'partials/base.html.twig' %}
+{# Exemple de champ répétable (équivalent ACF repeater) : page.header.team #}
+{% block content %}
+<div class="container">
+    {{ page.content|raw }}
+    {% if page.header.team %}
+    <ul class="team">
+        {% for person in page.header.team %}
+        {% set photo = person.photo ? page.media[person.photo] : null %}
+        <li class="team__item">
+            {% if photo %}{{ photo.cropZoom(480, 600).loading('lazy').html(person.name, person.name)|raw }}{% endif %}
+            <h2 class="team__name">{{ person.name }}</h2>
+            {% if person.role %}<p class="team__role">{{ person.role }}</p>{% endif %}
+            {% if person.bio %}<div class="team__bio">{{ person.bio|markdown }}</div>{% endif %}
+            {% if person.email %}<p><a href="mailto:{{ person.email }}">{{ person.email }}</a></p>{% endif %}
+            {% if person.phone %}<p><a href="tel:{{ person.phone|replace({' ': ''}) }}">{{ person.phone }}</a></p>{% endif %}
+        </li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+</div>
+{% endblock %}

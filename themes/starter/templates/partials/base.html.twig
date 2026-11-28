@@ -1,0 +1,58 @@
+{% set lang = grav.language.getActive ?: grav.config.site.default_lang ?: 'fr' %}
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+{% block head %}
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {% include 'partials/seo.html.twig' %}
+    <link rel="icon" href="{{ url('theme://images/favicon.svg') }}" type="image/svg+xml">
+{% endblock %}
+
+{% block stylesheets %}
+    {% do assets.addCss('theme://css/main.css', 100) %}
+{% endblock %}
+{% block javascripts %}{% endblock %}
+    {% set hex = '/^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/' %}
+    <style>
+      :root {
+        {% for name, value in theme_var('colors')|default({}) %}{% if value matches hex %}--color-{{ name|replace({'background': 'bg'}) }}: {{ value }};
+        {% endif %}{% endfor %}
+      }
+    </style>
+    {{ assets.css()|raw }}
+    {{ assets.js()|raw }}
+</head>
+<body class="{{ page.template }} {{ page.header.body_classes }}">
+    <a class="skip-link" href="#contenu">{{ 'THEME_STARTER.SKIP_TO_CONTENT'|t }}</a>
+
+{% block header %}
+    <header class="site-header">
+        <div class="container site-header__inner">
+            {% include 'partials/logo.html.twig' %}
+            {% include 'partials/navigation.html.twig' %}
+            {% include 'partials/langswitcher.html.twig' %}
+        </div>
+    </header>
+{% endblock %}
+
+    <main id="contenu">
+    {% block content %}
+        <div class="container">
+            {% include 'partials/messages.html.twig' ignore missing %}
+            {{ page.content|raw }}
+        </div>
+    {% endblock %}
+    </main>
+
+{% block footer %}
+    <footer class="site-footer">
+        <div class="container">
+            {{ theme_var('footer_text')|nl2br }}
+        </div>
+    </footer>
+{% endblock %}
+
+{% block bottom %}{{ assets.js('bottom')|raw }}{% endblock %}
+</body>
+</html>

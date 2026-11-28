@@ -1,0 +1,16 @@
+<nav class="site-nav" aria-label="{{ 'THEME_STARTER.MAIN_NAV'|t }}">
+    <ul>
+    {% for p in pages.children.visible %}
+        <li class="{{ p.active or p.activeChild ? 'is-active' }}">
+            <a href="{{ p.url }}"{% if p.active %} aria-current="page"{% endif %}>{{ p.menu }}</a>
+            {% if p.children.visible|length %}
+            <ul>
+                {% for c in p.children.visible %}
+                <li class="{{ c.active ? 'is-active' }}"><a href="{{ c.url }}">{{ c.menu }}</a></li>
+                {% endfor %}
+            </ul>
+            {% endif %}
+        </li>
+    {% endfor %}
+    </ul>
+</nav>

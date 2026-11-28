@@ -1,0 +1,40 @@
+# Blueprint de page par défaut : ajoute un onglet SEO à toutes les pages
+extends@: default
+
+form:
+  fields:
+    tabs:
+      fields:
+        seo:
+          type: tab
+          title: SEO
+          ordering@: options
+          fields:
+            header.seo.title:
+              type: text
+              label: Titre SEO
+              help: Remplace le titre dans l'onglet du navigateur et les résultats Google. Laisser vide pour utiliser le titre de la page.
+              validate:
+                max: 70
+            header.metadata.description:
+              type: textarea
+              label: Meta description
+              help: Environ 150 caractères, affichés sous le titre dans Google.
+              validate:
+                max: 200
+            header.seo.image:
+              type: filepicker
+              label: Image de partage (réseaux sociaux)
+              folder: '@self'
+              preview_images: true
+              accept: ['.jpg', '.jpeg', '.png', '.webp']
+            header.seo.noindex:
+              type: toggle
+              label: Masquer aux moteurs de recherche
+              highlight: 0
+              default: 0
+              options:
+                1: PLUGIN_ADMIN.YES
+                0: PLUGIN_ADMIN.NO
+              validate:
+                type: bool

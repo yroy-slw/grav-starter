@@ -1,0 +1,79 @@
+# Config commune (production par défaut). Surcharges locales dans user/env/localhost/config/.
+absolute_urls: false
+timezone: 'Europe/Zurich'
+default_locale: fr
+
+home:
+  alias: '/home'
+  hide_in_urls: true
+
+pages:
+  theme: starter
+  markdown:
+    extra: true
+  frontmatter:
+    process_twig: false          # pas de Twig exécuté depuis le contenu des pages
+  redirect_default_route: 1
+  redirect_trailing_slash: 1
+
+languages:
+  supported: [fr, en]
+  default_lang: fr
+  include_default_lang: false   # FR à la racine (/), EN sous /en
+  include_default_lang_file_extension: true
+  translations: true
+  translations_fallback: true
+  session_store_active: false
+  http_accept_language: false
+  override_locale: false
+
+cache:
+  enabled: true
+  check:
+    method: file
+  driver: auto
+
+twig:
+  cache: true
+  debug: false
+  auto_reload: false
+  autoescape: true
+
+assets:
+  css_pipeline: true
+  css_minify: true
+  js_pipeline: true
+  js_minify: true
+  enable_asset_timestamp: true
+
+errors:
+  display: 0
+  log: true
+
+debugger:
+  enabled: false
+
+session:
+  enabled: true
+  secure: true                  # cookies uniquement en HTTPS (désactivé en local)
+  httponly: true
+  samesite: Lax
+  split: true
+
+gpm:
+  releases: stable
+  verify_peer: true
+
+updates:
+  safe_upgrade: true
+  safe_upgrade_snapshot_limit: 5
+
+http_x_forwarded:
+  protocol: true
+  host: false
+  port: true
+  ip: true
+
+strict_mode:
+  yaml_compat: false
+  twig_compat: false

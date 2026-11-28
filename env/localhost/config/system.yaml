@@ -1,0 +1,15 @@
+# Surcharges pour le développement local (php -S localhost:8000 system/router.php)
+cache:
+  check:
+    method: file
+twig:
+  cache: false
+  debug: true
+  auto_reload: true
+assets:
+  css_pipeline: false
+  js_pipeline: false
+errors:
+  display: 1
+session:
+  secure: false                 # pas de HTTPS en local

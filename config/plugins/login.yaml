@@ -1,0 +1,8 @@
+enabled: true
+twofa_enabled: true              # chaque compte peut activer la 2FA (TOTP) dans son profil
+max_login_count: 5
+max_login_interval: 10
+max_pw_resets_count: 2
+max_pw_resets_interval: 60
+user_registration:
+  enabled: false                 # aucune inscription publique

@@ -1,0 +1,16 @@
+fr:
+  THEME_STARTER:
+    SKIP_TO_CONTENT: Aller au contenu
+    MAIN_NAV: Navigation principale
+    LANGUAGES: Langues
+    NOT_FOUND_TITLE: Page introuvable
+    NOT_FOUND_TEXT: La page demandée n'existe pas ou a été déplacée.
+    BACK_HOME: Retour à l'accueil
+en:
+  THEME_STARTER:
+    SKIP_TO_CONTENT: Skip to content
+    MAIN_NAV: Main navigation
+    LANGUAGES: Languages
+    NOT_FOUND_TITLE: Page not found
+    NOT_FOUND_TEXT: The page you requested does not exist or has moved.
+    BACK_HOME: Back to home

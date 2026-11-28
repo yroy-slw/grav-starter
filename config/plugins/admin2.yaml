@@ -1,0 +1,7 @@
+enabled: true
+route: /admin
+pages:
+  only_editable: false
+csp:
+  enabled: true                  # Content-Security-Policy stricte sur l'admin
+  extra: ''

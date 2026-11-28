@@ -1,0 +1,6 @@
+# L'API sert l'admin2. On garde les défauts sûrs (CORS fermé, rate limit) et on coupe ce qui n'est pas utile.
+enabled: true
+auth:
+  api_keys_enabled: false        # pas d'accès headless par clé API (à activer seulement si besoin)
+popularity:
+  enabled: false                 # pas de stats de visites stockées sur le serveur

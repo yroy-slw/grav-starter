@@ -1,0 +1,17 @@
+{# Champs SEO par page : header.seo.title, header.metadata.description, header.seo.image, header.seo.noindex #}
+{% set seo = page.header.seo ?? {} %}
+{% set seo_title = seo.title ?: (page.home ? site.title : page.title ~ ' | ' ~ site.title) %}
+{% set seo_description = page.metadata.description.content ?? site.metadata.description ?? '' %}
+{% set seo_image = (seo.image ?? null) ? page.media[seo.image] : null %}
+    <title>{{ seo_title }}</title>
+    {% include 'partials/metadata.html.twig' %}
+    {% if seo.noindex ?? false %}<meta name="robots" content="noindex, nofollow">{% endif %}
+    <link rel="canonical" href="{{ page.url(true, true) }}">
+    {% for code, route in page.translatedLanguages(true) %}
+    <link rel="alternate" hreflang="{{ code }}" href="{{ uri.rootUrl(true) }}{{ page.home ? (grav.language.getLanguageURLPrefix(code) ?: '/') : grav.language.getLanguageURLPrefix(code) ~ route }}">
+    {% endfor %}
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="{{ seo_title }}">
+    {% if seo_description %}<meta property="og:description" content="{{ seo_description }}">{% endif %}
+    <meta property="og:url" content="{{ page.url(true, true) }}">
+    {% if seo_image %}<meta property="og:image" content="{{ seo_image.url(true) }}">{% endif %}

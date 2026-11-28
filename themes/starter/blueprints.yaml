@@ -1,0 +1,44 @@
+name: Starter
+slug: starter
+type: theme
+version: 0.1.0
+description: Thème de base réutilisable (multilingue, SEO, blueprints communs). À dupliquer ou surcharger par site.
+icon: cube
+author:
+  name: Yann Roy
+license: MIT
+dependencies:
+  - { name: grav, version: '>=2.2.0' }
+
+form:
+  validation: loose
+  fields:
+    brand:
+      type: section
+      title: Identité visuelle
+      underline: true
+    colors.background:
+      type: colorpicker
+      label: Couleur de fond
+      default: '#ffffff'
+    colors.text:
+      type: colorpicker
+      label: Couleur du texte
+      default: '#1a1a1a'
+    colors.accent:
+      type: colorpicker
+      label: Couleur d'accent
+      default: '#1a1a1a'
+    logo:
+      type: file
+      label: Logo
+      destination: 'theme@:/images/logo'
+      accept: ['image/svg+xml', 'image/png', 'image/webp']
+      multiple: false
+    footer:
+      type: section
+      title: Pied de page
+      underline: true
+    footer_text:
+      type: textarea
+      label: Texte du pied de page
