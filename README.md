@@ -19,6 +19,23 @@ Le cœur de Grav (system/, vendor/, bin/…) n'est jamais versionné.
   2FA disponible, limitation des tentatives de connexion, pas d'inscription publique,
   clés API désactivées, pas de Twig dans le contenu.
 
+## CSS : SCSS organisé en SMACSS
+
+Sources dans `themes/starter/scss/`, compilées par Dart Sass vers `themes/starter/css/main.css` (fichier commité : le serveur n'a pas besoin de Node).
+
+- `settings/` variables et mixins Sass (`@include mq(md)`) ; `base/` éléments HTML ;
+  `layout/` zones de page, préfixe `.l-` ; `module/` composants ; `state/` préfixes `.is-` / `.has-` ;
+  `theme/` variables CSS (`:root`), dont les couleurs que l'admin peut remplacer.
+- La classe du `body` est `tpl-<template>` pour ne pas entrer en conflit avec les modules.
+
+```bash
+cd user/themes/starter
+nvm use            # Node 24 (.nvmrc), Sass demande Node >= 20.19
+npm install        # une seule fois
+npm run watch      # pendant le développement
+npm run build      # avant de commiter (CSS compressé)
+```
+
 ## Environnements
 
 `config/` contient la config de **production**. Les surcharges par machine vont dans
