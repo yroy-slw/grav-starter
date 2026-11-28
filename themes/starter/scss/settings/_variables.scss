@@ -1,0 +1,11 @@
+// Variables Sass : valeurs de compilation (espacements, tailles, points de rupture)
+$container-width: 72rem;
+$space: 1.5rem;
+$font-body: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+$font-heading: $font-body;
+
+$breakpoints: (
+  sm: 36em,
+  md: 48em,
+  lg: 64em,
+);

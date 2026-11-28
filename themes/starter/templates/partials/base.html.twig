@@ -13,6 +13,8 @@
     {% do assets.addCss('theme://css/main.css', 100) %}
 {% endblock %}
 {% block javascripts %}{% endblock %}
+    {{ assets.css()|raw }}
+    {# Couleurs réglées dans l'admin : après le CSS pour qu'elles l'emportent #}
     {% set hex = '/^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/' %}
     <style>
       :root {
@@ -20,15 +22,14 @@
         {% endif %}{% endfor %}
       }
     </style>
-    {{ assets.css()|raw }}
     {{ assets.js()|raw }}
 </head>
 <body class="{{ page.template }} {{ page.header.body_classes }}">
     <a class="skip-link" href="#contenu">{{ 'THEME_STARTER.SKIP_TO_CONTENT'|t }}</a>
 
 {% block header %}
-    <header class="site-header">
-        <div class="container site-header__inner">
+    <header class="l-header">
+        <div class="container l-header__inner">
             {% include 'partials/logo.html.twig' %}
             {% include 'partials/navigation.html.twig' %}
             {% include 'partials/langswitcher.html.twig' %}
@@ -36,9 +37,9 @@
     </header>
 {% endblock %}
 
-    <main id="contenu">
+    <main id="contenu" class="l-main">
     {% block content %}
-        <div class="container">
+        <div class="l-container">
             {% include 'partials/messages.html.twig' ignore missing %}
             {{ page.content|raw }}
         </div>
@@ -46,8 +47,8 @@
     </main>
 
 {% block footer %}
-    <footer class="site-footer">
-        <div class="container">
+    <footer class="l-footer">
+        <div class="l-container">
             {{ theme_var('footer_text')|nl2br }}
         </div>
     </footer>

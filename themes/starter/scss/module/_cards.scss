@@ -1,0 +1,11 @@
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: calc(var(--space) * 2);
+  padding: 0;
+  list-style: none;
+}
+
+.cards__title {
+  margin-bottom: 0.25rem;
+}

@@ -1,0 +1,8 @@
+// États : appliqués par les templates ou le JS, toujours préfixés is- / has-
+.is-active > a {
+  font-weight: 700;
+}
+
+.is-hidden {
+  display: none !important;
+}

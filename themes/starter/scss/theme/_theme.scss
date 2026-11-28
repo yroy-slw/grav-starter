@@ -1,0 +1,12 @@
+@use '../settings/variables' as *;
+
+// Valeurs par défaut. Les couleurs réglées dans l'admin (Thèmes > Starter)
+// sont injectées par base.html.twig et remplacent celles-ci.
+:root {
+  --color-bg: #ffffff;
+  --color-text: #1a1a1a;
+  --color-accent: #1a1a1a;
+  --font-body: #{$font-body};
+  --font-heading: #{$font-heading};
+  --space: #{$space};
+}

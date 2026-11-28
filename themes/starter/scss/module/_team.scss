@@ -1,0 +1,16 @@
+.team {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: calc(var(--space) * 2);
+  padding: 0;
+  list-style: none;
+}
+
+.team__name {
+  margin-bottom: 0.25rem;
+}
+
+.team__role {
+  margin-top: 0;
+  opacity: 0.75;
+}

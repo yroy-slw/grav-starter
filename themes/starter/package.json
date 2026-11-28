@@ -1,0 +1,15 @@
+{
+  "name": "grav-theme-starter",
+  "private": true,
+  "description": "Thème Grav starter : sources SCSS (SMACSS) compilées vers css/main.css",
+  "scripts": {
+    "build": "sass scss/main.scss css/main.css --style=compressed --no-source-map",
+    "watch": "sass scss/main.scss css/main.css --watch --style=expanded --embed-source-map"
+  },
+  "devDependencies": {
+    "sass": "^1.108.2"
+  },
+  "engines": {
+    "node": ">=20.19"
+  }
+}

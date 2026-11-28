@@ -1,0 +1,16 @@
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font: 1rem/1.6 var(--font-body);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+  line-height: 1.2;
+}
+
+a {
+  color: var(--color-accent);
+}

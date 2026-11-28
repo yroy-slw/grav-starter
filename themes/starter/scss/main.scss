@@ -1,0 +1,24 @@
+// Point d'entrée : compile vers ../css/main.css (npm run build / npm run watch)
+// Organisation SMACSS : https://smacss.com
+//   settings  variables et mixins Sass (ne génèrent pas de CSS)
+//   base      éléments HTML nus (pas de classes)
+//   layout    grandes zones de page, préfixe .l-
+//   module    composants réutilisables, nommés par module (.team, .team__name)
+//   state     états, préfixe .is- / .has-
+//   theme     variables CSS pilotées par l'admin (couleurs) et habillage du site
+
+@use 'settings/variables';
+@use 'theme/theme';
+@use 'base/reset';
+@use 'base/base';
+@use 'layout/container';
+@use 'layout/header';
+@use 'layout/main';
+@use 'layout/footer';
+@use 'module/skip-link';
+@use 'module/logo';
+@use 'module/nav';
+@use 'module/langswitcher';
+@use 'module/team';
+@use 'module/cards';
+@use 'state/states';
