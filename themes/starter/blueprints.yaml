@@ -32,9 +32,51 @@ form:
     logo:
       type: file
       label: Logo
-      destination: 'theme@:/images/logo'
+      destination: 'user://images/logo'   # hors du thème : propre à chaque site
       accept: ['image/svg+xml', 'image/png', 'image/webp']
       multiple: false
+    coordinates:
+      type: section
+      title: Coordonnées
+      text: "Données réutilisables partout (pied de page, contact...). Dans un template : theme_var('contact.email')"
+      underline: true
+    contact.company:
+      type: text
+      label: Raison sociale
+    contact.address:
+      type: textarea
+      label: Adresse
+      rows: 3
+    contact.phone:
+      type: text
+      label: Téléphone
+    contact.email:
+      type: email
+      label: E-mail
+    contact.map_url:
+      type: url
+      label: Lien vers le plan
+    social_section:
+      type: section
+      title: Réseaux sociaux
+      underline: true
+    social:
+      type: list
+      style: vertical
+      label: Liens
+      btnLabel: Ajouter un lien
+      sort: true
+      fields:
+        .label:
+          type: text
+          label: Nom (LinkedIn, Instagram...)
+          validate:
+            required: true
+        .url:
+          type: url
+          label: Adresse
+          validate:
+            required: true
     footer:
       type: section
       title: Pied de page

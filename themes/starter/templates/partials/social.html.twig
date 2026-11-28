@@ -1,0 +1,9 @@
+{# Liens réseaux sociaux (config du thème). Réutilisable : {% include 'partials/social.html.twig' %} #}
+{% set social = theme_var('social') ?? [] %}
+{% if social|length %}
+<ul class="social">
+    {% for link in social %}
+    <li><a href="{{ link.url }}" rel="noopener" target="_blank">{{ link.label }}</a></li>
+    {% endfor %}
+</ul>
+{% endif %}

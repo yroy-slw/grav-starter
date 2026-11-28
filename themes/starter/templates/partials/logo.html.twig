@@ -1,4 +1,4 @@
 {% set logo = theme_var('logo')|first %}
 <a class="logo" href="{{ home_url }}">
-    {% if logo %}<img src="{{ url('theme://images/logo/' ~ logo.name) }}" alt="{{ site.title }}">{% else %}{{ site.title }}{% endif %}
+    {% if logo %}<img src="{{ url('user://images/logo/' ~ logo.name) }}" alt="{{ site.title }}">{% else %}{{ site.title }}{% endif %}
 </a>

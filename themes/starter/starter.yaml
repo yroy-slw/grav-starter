@@ -5,4 +5,12 @@ colors:
   text: ''
   accent: ''
 logo: []
+# Coordonnées et réseaux : renseignés par site dans l'admin (Thèmes > Starter), enregistrés dans user/config/themes/starter.yaml
+contact:
+  company: ''
+  address: ''
+  phone: ''
+  email: ''
+  map_url: ''
+social: []
 footer_text: ''
