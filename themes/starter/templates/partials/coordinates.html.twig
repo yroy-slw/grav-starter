@@ -1,9 +1,14 @@
 {# Coordonnées globales (page « Options du site », traduite). Réutilisable : {% include 'partials/coordinates.html.twig' %} #}
 {% set contact = options.contact ?? {} %}
-{% if contact.company or contact.address or contact.phone or contact.email %}
+{% if contact.company or contact.street or contact.city or contact.phone or contact.email %}
 <div class="coordinates">
     {% if contact.company %}<p class="coordinates__company">{{ contact.company }}</p>{% endif %}
-    {% if contact.address %}<address class="coordinates__address">{{ contact.address|nl2br }}</address>{% endif %}
+    {% if contact.street or contact.city %}
+    <address class="coordinates__address">
+        {% if contact.street %}{{ contact.street }}<br>{% endif %}
+        {{ contact.postal_code }} {{ contact.city }}
+    </address>
+    {% endif %}
     {% if contact.phone %}<p><a href="tel:{{ contact.phone|replace({' ': ''}) }}">{{ contact.phone }}</a></p>{% endif %}
     {% if contact.email %}<p><a href="mailto:{{ contact.email }}">{{ contact.email }}</a></p>{% endif %}
     {% if contact.hours %}<p class="coordinates__hours">{{ contact.hours|nl2br }}</p>{% endif %}

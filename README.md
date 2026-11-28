@@ -32,6 +32,21 @@ La config du thème (Admin > Thèmes) ne garde que l'identité visuelle : couleu
 
 **Admin** : « Menus » et « Options du site » apparaissent au premier niveau de la barre latérale (déclarés dans `themes/starter/starter.php`, événement `onApiSidebarItems`).
 
+## Comptes clients
+
+Groupe **Éditeurs** (`config/groups.yaml`) : pages, médias, Menus et Options du site uniquement.
+Ni configuration, ni plugins/thèmes, ni mises à jour, ni comptes. Créer le compte client dans
+Admin > Utilisateurs et lui donner ce groupe (sans cocher « super utilisateur »).
+
+## Redirections et SEO technique
+
+- Redirections 301 des anciennes URL dans `config/site.yaml` (`redirects:`), exemples en commentaire.
+  Anglais : source avec `/en`, cible sans `/en`.
+- `/sitemap.xml` multilingue (hreflang) généré par le thème, sans plugin. Exclut les pages « Masquer aux moteurs ».
+  À déclarer dans Google Search Console (et ajouter `Sitemap: https://domaine/sitemap.xml` au robots.txt du serveur).
+- Données structurées JSON-LD (schema.org) sur l'accueil, depuis Options du site (type, adresse, téléphone, réseaux).
+- Image de partage par défaut : Admin > Thèmes > Starter.
+
 ## CSS : SCSS organisé en SMACSS
 
 Sources dans `themes/starter/scss/`, compilées par Dart Sass vers `themes/starter/css/main.css` (fichier commité : le serveur n'a pas besoin de Node).

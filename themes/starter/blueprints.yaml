@@ -35,3 +35,10 @@ form:
       destination: 'user://images/logo'   # hors du thème : propre à chaque site
       accept: ['image/svg+xml', 'image/png', 'image/webp']
       multiple: false
+    share_image:
+      type: file
+      label: Image de partage par défaut (réseaux sociaux)
+      help: Utilisée quand une page n'a pas sa propre image de partage (onglet SEO). Idéalement 1200 × 630 px.
+      destination: 'user://images/seo'
+      accept: ['image/jpeg', 'image/png', 'image/webp']
+      multiple: false

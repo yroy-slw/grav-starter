@@ -1,0 +1,26 @@
+{# Données structurées (schema.org) pour Google, construites depuis Options du site. Affichées sur l'accueil. #}
+{% set c = options.contact ?? {} %}
+{% if c.company %}
+{% set logo = theme_var('logo')|first %}
+{% set data = {
+    '@context': 'https://schema.org',
+    '@type': c.type ?: 'LocalBusiness',
+    'name': c.company,
+    'url': uri.rootUrl(true) ~ (grav.language.getLanguageURLPrefix() ?: '/'),
+} %}
+{% if c.phone %}{% set data = data|merge({'telephone': c.phone}) %}{% endif %}
+{% if c.email %}{% set data = data|merge({'email': c.email}) %}{% endif %}
+{% if logo %}{% set data = data|merge({'logo': uri.rootUrl(true) ~ url('user://images/logo/' ~ logo.name)}) %}{% endif %}
+{% if c.street or c.city %}
+    {% set data = data|merge({'address': {
+        '@type': 'PostalAddress',
+        'streetAddress': c.street,
+        'postalCode': c.postal_code,
+        'addressLocality': c.city,
+        'addressCountry': c.country ?: 'CH'
+    }}) %}
+{% endif %}
+{% set same_as = (options.social ?? [])|map(link => link.url)|filter(u => u) %}
+{% if same_as|length %}{% set data = data|merge({'sameAs': same_as|values}) %}{% endif %}
+    <script type="application/ld+json">{{ data|json_encode|raw }}</script>
+{% endif %}

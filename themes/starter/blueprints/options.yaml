@@ -23,11 +23,38 @@ form:
               type: text
               style: vertical
               label: Raison sociale
-            header.contact.address:
-              type: textarea
+            header.contact.type:
+              type: select
               style: vertical
-              label: Adresse
-              rows: 3
+              label: Type d'organisation (pour Google)
+              default: LocalBusiness
+              options:
+                LocalBusiness: Entreprise locale
+                LegalService: Étude d'avocats / service juridique
+                ProfessionalService: Services professionnels
+                AccountingService: Fiduciaire / comptabilité
+                MedicalBusiness: Cabinet médical
+                Store: Commerce
+                Restaurant: Restaurant
+                Organization: Organisation / association
+            header.contact.street:
+              type: text
+              style: vertical
+              label: Rue et numéro
+            header.contact.postal_code:
+              type: text
+              style: vertical
+              label: NPA
+            header.contact.city:
+              type: text
+              style: vertical
+              label: Localité
+            header.contact.country:
+              type: text
+              style: vertical
+              label: Pays (code)
+              default: CH
+              placeholder: CH
             header.contact.phone:
               type: text
               style: vertical

@@ -1,0 +1,43 @@
+# Groupes d'utilisateurs. Les comptes clients vont dans « editeurs » (Admin > Utilisateurs > groupe).
+# Ils gèrent le contenu (pages, médias, Menus, Options du site) mais ne voient ni la configuration,
+# ni les plugins/thèmes, ni les mises à jour, ni les autres comptes.
+editeurs:
+  readableName: Éditeurs
+  description: 'Client : gestion du contenu uniquement'
+  icon: pencil
+  enabled: true
+  access:
+    site:
+      login: true
+    api:
+      access: true
+      pages:
+        read: true
+        write: true
+      media:
+        read: true
+        write: true
+      users:
+        read: false
+        write: false
+      config:
+        read: false
+        write: false
+      system:
+        read: false
+        write: false
+        backup: false
+      gpm:
+        read: false
+        write: false
+      translations:
+        read: false
+        write: false
+      scheduler:
+        read: false
+        write: false
+      reports:
+        read: false
+      webhooks:
+        read: false
+        write: false

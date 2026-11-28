@@ -3,6 +3,8 @@
 {% set seo_title = seo.title ?: (page.home ? site.title : page.title ~ ' | ' ~ site.title) %}
 {% set seo_description = page.metadata.description.content ?? site.metadata.description ?? '' %}
 {% set seo_image = (seo.image ?? null) ? page.media[seo.image] : null %}
+{% set default_share = theme_var('share_image')|first %}
+{% set seo_image_url = seo_image ? seo_image.url(true) : (default_share ? uri.rootUrl(true) ~ url('user://images/seo/' ~ default_share.name) : null) %}
     <title>{{ seo_title }}</title>
     {% include 'partials/metadata.html.twig' %}
     {% if seo.noindex ?? false %}<meta name="robots" content="noindex, nofollow">{% endif %}
@@ -14,4 +16,6 @@
     <meta property="og:title" content="{{ seo_title }}">
     {% if seo_description %}<meta property="og:description" content="{{ seo_description }}">{% endif %}
     <meta property="og:url" content="{{ page.url(true, true) }}">
-    {% if seo_image %}<meta property="og:image" content="{{ seo_image.url(true) }}">{% endif %}
+    {% if seo_image_url %}<meta property="og:image" content="{{ seo_image_url }}">
+    <meta name="twitter:card" content="summary_large_image">{% endif %}
+    {% if page.home %}{% include 'partials/jsonld.html.twig' %}{% endif %}

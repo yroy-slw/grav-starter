@@ -14,6 +14,7 @@ pages:
   frontmatter:
     process_twig: false          # pas de Twig exécuté depuis le contenu des pages
   redirect_default_route: 1
+  redirect_default_code: 301     # redirections permanentes (SEO) : ancien site WordPress -> nouvelles URL
   redirect_trailing_slash: 1
 
 languages:

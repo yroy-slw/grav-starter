@@ -1,0 +1,21 @@
+{# Sitemap multilingue : /sitemap.xml. Exclut les pages non routables, non publiées et celles marquées « Masquer aux moteurs » (SEO). #}
+{% set base = uri.rootUrl(true) %}
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+{% for p in grav.pages.all %}
+{% if p.routable and p.published and not (p.header.seo.noindex ?? false) and p.template != 'sitemap' %}
+{% set translations = p.translatedLanguages(true) %}
+{% for code, route in translations %}
+{% set prefix = grav.language.getLanguageURLPrefix(code) %}
+  <url>
+    <loc>{{ base }}{{ p.home ? (prefix ?: '/') : prefix ~ route }}</loc>
+    <lastmod>{{ p.modified|date('Y-m-d') }}</lastmod>
+{% for alt_code, alt_route in translations %}
+{% set alt_prefix = grav.language.getLanguageURLPrefix(alt_code) %}
+    <xhtml:link rel="alternate" hreflang="{{ alt_code }}" href="{{ base }}{{ p.home ? (alt_prefix ?: '/') : alt_prefix ~ alt_route }}"/>
+{% endfor %}
+  </url>
+{% endfor %}
+{% endif %}
+{% endfor %}
+</urlset>

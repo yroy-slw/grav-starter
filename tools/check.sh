@@ -20,6 +20,7 @@ DEFAULT_URLS='/ 200 class="nav"
 /domaines 200 class="cards"
 /contact 200 name="contact"
 /en/contact 200 name="contact"
+/sitemap.xml 200 <urlset
 /options 404
 /menus 404
 /page-qui-n-existe-pas 404
