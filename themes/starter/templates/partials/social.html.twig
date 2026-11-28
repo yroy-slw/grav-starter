@@ -1,5 +1,5 @@
-{# Liens réseaux sociaux (config du thème). Réutilisable : {% include 'partials/social.html.twig' %} #}
-{% set social = theme_var('social') ?? [] %}
+{# Liens réseaux sociaux (page « Options du site »). Réutilisable : {% include 'partials/social.html.twig' %} #}
+{% set social = options.social ?? [] %}
 {% if social|length %}
 <ul class="social">
     {% for link in social %}

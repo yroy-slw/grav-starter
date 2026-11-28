@@ -1,11 +1,12 @@
-{# Coordonnées globales (config du thème, onglet Coordonnées). Réutilisable : {% include 'partials/coordinates.html.twig' %} #}
-{% set contact = theme_var('contact') ?? {} %}
+{# Coordonnées globales (page « Options du site », traduite). Réutilisable : {% include 'partials/coordinates.html.twig' %} #}
+{% set contact = options.contact ?? {} %}
 {% if contact.company or contact.address or contact.phone or contact.email %}
 <div class="coordinates">
     {% if contact.company %}<p class="coordinates__company">{{ contact.company }}</p>{% endif %}
     {% if contact.address %}<address class="coordinates__address">{{ contact.address|nl2br }}</address>{% endif %}
     {% if contact.phone %}<p><a href="tel:{{ contact.phone|replace({' ': ''}) }}">{{ contact.phone }}</a></p>{% endif %}
     {% if contact.email %}<p><a href="mailto:{{ contact.email }}">{{ contact.email }}</a></p>{% endif %}
+    {% if contact.hours %}<p class="coordinates__hours">{{ contact.hours|nl2br }}</p>{% endif %}
     {% if contact.map_url %}<p><a href="{{ contact.map_url }}" rel="noopener" target="_blank">{{ 'THEME_STARTER.MAP'|t }}</a></p>{% endif %}
 </div>
 {% endif %}

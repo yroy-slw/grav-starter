@@ -51,7 +51,7 @@
         <div class="l-container">
             {% include 'partials/coordinates.html.twig' %}
             {% include 'partials/social.html.twig' %}
-            {% if theme_var('footer_text') %}<p>{{ theme_var('footer_text')|nl2br }}</p>{% endif %}
+            {% if options.footer_text %}<p>{{ options.footer_text|nl2br }}</p>{% endif %}
         </div>
     </footer>
 {% endblock %}

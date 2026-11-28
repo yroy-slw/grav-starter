@@ -19,6 +19,14 @@ Le cœur de Grav (system/, vendor/, bin/…) n'est jamais versionné.
   2FA disponible, limitation des tentatives de connexion, pas d'inscription publique,
   clés API désactivées, pas de Twig dans le contenu.
 
+## Options du site (équivalent de la page d'options ACF, traduisible)
+
+Page cachée `pages/options/options.<lang>.md` (non routable, hors menu), modèle `options` :
+coordonnées, horaires, réseaux sociaux, texte du pied de page. Le thème l'expose à tous les templates
+dans la langue active : `{{ options.contact.email }}`, `{% for link in options.social %}`.
+Partials prêts à l'emploi : `partials/coordinates.html.twig`, `partials/social.html.twig`.
+La config du thème (Admin > Thèmes) ne garde que l'identité visuelle : couleurs et logo.
+
 ## CSS : SCSS organisé en SMACSS
 
 Sources dans `themes/starter/scss/`, compilées par Dart Sass vers `themes/starter/css/main.css` (fichier commité : le serveur n'a pas besoin de Node).

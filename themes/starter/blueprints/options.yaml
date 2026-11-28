@@ -1,0 +1,82 @@
+# « Options du site » : l'équivalent de la page d'options ACF, mais traduisible.
+# Une seule page cachée (user/pages/options/options.<lang>.md), lue dans tous les templates via la variable Twig `options`.
+title: Options du site
+extends@: default
+
+form:
+  fields:
+    tabs:
+      fields:
+        content:
+          fields:
+            content:
+              unset@: true
+            header.media_order:
+              unset@: true
+
+            coordinates:
+              type: section
+              title: Coordonnées
+              underline: true
+              ordering@: header.title
+            header.contact.company:
+              type: text
+              style: vertical
+              label: Raison sociale
+            header.contact.address:
+              type: textarea
+              style: vertical
+              label: Adresse
+              rows: 3
+            header.contact.phone:
+              type: text
+              style: vertical
+              label: Téléphone
+            header.contact.email:
+              type: email
+              style: vertical
+              label: E-mail
+            header.contact.map_url:
+              type: url
+              style: vertical
+              label: Lien vers le plan
+            header.contact.hours:
+              type: textarea
+              style: vertical
+              label: Horaires
+              rows: 2
+
+            social_section:
+              type: section
+              title: Réseaux sociaux
+              underline: true
+            header.social:
+              type: list
+              style: vertical
+              label: Liens
+              btnLabel: Ajouter un lien
+              sort: true
+              fields:
+                .label:
+                  type: text
+                  label: Nom (LinkedIn, Instagram...)
+                  validate:
+                    required: true
+                .url:
+                  type: url
+                  label: Adresse
+                  validate:
+                    required: true
+
+            footer_section:
+              type: section
+              title: Pied de page
+              underline: true
+            header.footer_text:
+              type: textarea
+              style: vertical
+              label: Texte du pied de page
+              rows: 2
+
+        seo:
+          unset@: true
