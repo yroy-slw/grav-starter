@@ -32,6 +32,10 @@ La config du thème (Admin > Thèmes) ne garde que l'identité visuelle : couleu
 
 **Admin** : « Menus » et « Options du site » apparaissent au premier niveau de la barre latérale (déclarés dans `themes/starter/starter.php`, événement `onApiSidebarItems`).
 
+## Agents IA
+
+Consignes pour les IA (carte, règles, recettes) : `AGENTS.md` (lu aussi via `CLAUDE.md`). Règles propres à un site : `SITE.md` dans le dépôt du site.
+
 ## Comptes clients
 
 Groupe **Éditeurs** (`config/groups.yaml`) : pages, médias, Menus et Options du site uniquement.
