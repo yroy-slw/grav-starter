@@ -40,7 +40,7 @@
     <main id="contenu" class="l-main">
     {% block content %}
         <div class="l-container">
-            {% include 'partials/messages.html.twig' ignore missing %}
+            {% include 'partials/messages.html.twig' %}
             {{ page.content|raw }}
         </div>
     {% endblock %}

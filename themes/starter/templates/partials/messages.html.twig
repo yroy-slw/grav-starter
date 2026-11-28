@@ -1,0 +1,8 @@
+{# Messages flash (confirmation de formulaire, erreurs...). Remplace system/templates/partials/messages.html.twig #}
+{% if grav.messages.all %}
+<div class="messages" role="status">
+    {% for message in grav.messages.fetch %}
+    <div class="notice notice--{{ message.scope|e('html_attr') }}"><p>{{ message.message|raw }}</p></div>
+    {% endfor %}
+</div>
+{% endif %}
