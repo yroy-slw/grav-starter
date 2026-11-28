@@ -11,7 +11,11 @@ contact:
 social: []
 footer_text: ''
 menus:
-  main: []
+  main:
+    - page: /home
+    - page: /equipe
+    - page: /domaines
+    - page: /contact
   footer:
     - page: /contact
 ---
