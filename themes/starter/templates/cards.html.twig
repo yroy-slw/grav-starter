@@ -10,7 +10,9 @@
         <li class="cards__item">
             <h2 class="cards__title">{{ item.title }}</h2>
             {% if item.text %}<div class="cards__text">{{ item.text|markdown }}</div>{% endif %}
-            {% if item.link %}<p><a href="{{ item.link }}">{{ item.link_label ?: item.title }}</a></p>{% endif %}
+            {% set target = item.link ? grav.pages.find(item.link) : null %}
+            {% set href = target ? target.url : item.url %}
+            {% if href %}<p><a href="{{ href }}"{% if not target %} rel="noopener" target="_blank"{% endif %}>{{ item.link_label ?: (target.menu ?? item.title) }}</a></p>{% endif %}
         </li>
         {% endfor %}
     </ul>

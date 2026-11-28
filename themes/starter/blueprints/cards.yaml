@@ -36,9 +36,15 @@ form:
                   type: markdown
                   label: Texte
                 .link:
-                  type: text
-                  label: Lien (facultatif)
-                  placeholder: /contact
+                  type: pages
+                  label: Lien vers une page du site (facultatif)
+                  show_all: false
+                  show_modular: false
+                  show_root: false
+                .url:
+                  type: url
+                  label: Ou lien externe
+                  placeholder: https://
                 .link_label:
                   type: text
                   label: Texte du lien
