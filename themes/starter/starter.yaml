@@ -1,7 +1,8 @@
 enabled: true
+# Couleurs vides = celles du SCSS (scss/theme/_theme.scss). Remplies dans l'admin, elles les remplacent.
 colors:
-  background: '#ffffff'
-  text: '#1a1a1a'
-  accent: '#1a1a1a'
+  background: ''
+  text: ''
+  accent: ''
 logo: []
 footer_text: ''

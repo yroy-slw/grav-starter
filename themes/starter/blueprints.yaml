@@ -20,15 +20,15 @@ form:
     colors.background:
       type: colorpicker
       label: Couleur de fond
-      default: '#ffffff'
+      help: Laisser vide pour garder la couleur définie dans le SCSS.
     colors.text:
       type: colorpicker
       label: Couleur du texte
-      default: '#1a1a1a'
+      help: Laisser vide pour garder la couleur définie dans le SCSS.
     colors.accent:
       type: colorpicker
       label: Couleur d'accent
-      default: '#1a1a1a'
+      help: Laisser vide pour garder la couleur définie dans le SCSS.
     logo:
       type: file
       label: Logo
