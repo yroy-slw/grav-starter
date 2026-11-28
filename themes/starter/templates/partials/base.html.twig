@@ -24,7 +24,7 @@
     </style>
     {{ assets.js()|raw }}
 </head>
-<body class="{{ page.template }} {{ page.header.body_classes }}">
+<body class="tpl-{{ page.template }} {{ page.header.body_classes }}">
     <a class="skip-link" href="#contenu">{{ 'THEME_STARTER.SKIP_TO_CONTENT'|t }}</a>
 
 {% block header %}
