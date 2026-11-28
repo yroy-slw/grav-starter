@@ -15,6 +15,7 @@ form:
 
             header.intro:
               type: textarea
+              style: vertical         # libellé au-dessus, champ pleine largeur
               label: Introduction
               rows: 3
               ordering@: header.title
