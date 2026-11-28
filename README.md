@@ -83,5 +83,15 @@ Récupérer plus tard une amélioration du starter : `git pull upstream main`.
 
 ## Mettre à jour Grav et les plugins
 
+Règle : jamais directement en production ni depuis l'admin d'un site client.
+
+1. Dans le starter en local : `bin/gpm selfupgrade` puis `bin/gpm update`.
+2. Vérifier : `user/tools/check.sh http://localhost:8001` (pages FR/EN, contact, 404, admin,
+   erreurs PHP/Twig et nouvelles erreurs dans `logs/grav.log`). Code de sortie 0 = OK.
+   Pour un site, lister ses propres pages dans `user/tools/check-urls.txt`
+   (une ligne par page : `<chemin> <code attendu> [texte attendu]`).
+3. Committer, puis dans chaque site : `git pull upstream main`, relancer `check.sh`, déployer.
+
+
 En local : `bin/gpm selfupgrade` puis `bin/gpm update`, tester, puis committer `user/plugins` et `user/config/versions.yaml`.
 Sur le serveur, `git pull` dans `user/` + mise à jour du cœur avec `bin/gpm selfupgrade`.
