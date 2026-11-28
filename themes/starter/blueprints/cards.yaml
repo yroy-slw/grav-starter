@@ -1,4 +1,4 @@
-# Page « liste de blocs » : domaines, services, prestations...
+# Page « liste de blocs » : domaines, services, prestations... Interface sur mesure, sans éditeur libre.
 title: Liste de blocs
 extends@: default
 
@@ -6,11 +6,17 @@ form:
   fields:
     tabs:
       fields:
-        items:
-          type: tab
-          title: Blocs
-          ordering@: content
+        content:
           fields:
+            content:
+              unset@: true
+
+            header.intro:
+              type: textarea
+              label: Introduction
+              rows: 3
+              ordering@: header.title
+
             header.items:
               type: list
               style: vertical
@@ -18,6 +24,7 @@ form:
               btnLabel: Ajouter un bloc
               collapsed: true
               sort: true
+              ordering@: header.intro
               fields:
                 .title:
                   type: text

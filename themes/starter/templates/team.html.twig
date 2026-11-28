@@ -2,7 +2,8 @@
 {# Exemple de champ répétable (équivalent ACF repeater) : page.header.team #}
 {% block content %}
 <div class="l-container">
-    {{ page.content|raw }}
+    <h1>{{ page.title }}</h1>
+    {% if page.header.intro %}<p class="intro">{{ page.header.intro|nl2br }}</p>{% endif %}
     {% if page.header.team %}
     <ul class="team">
         {% for person in page.header.team %}

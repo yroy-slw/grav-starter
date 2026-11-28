@@ -5,7 +5,5 @@ slug: practice-areas
 items:
   - title: 'First area'
     text: 'Description.'
+intro: 'Example page with a repeatable list.'
 ---
-# Practice areas
-
-Example "list of blocks" page.

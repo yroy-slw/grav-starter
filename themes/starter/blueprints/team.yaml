@@ -1,4 +1,6 @@
-# Page « équipe » : liste répétable de personnes (équivalent ACF repeater)
+# Page « équipe » : interface sur mesure, sans l'éditeur de contenu libre.
+# Les champs header.* sont enregistrés dans l'en-tête du fichier team.<lang>.md
+# et lus dans templates/team.html.twig via page.header.*
 title: Équipe
 extends@: default
 
@@ -6,11 +8,17 @@ form:
   fields:
     tabs:
       fields:
-        team:
-          type: tab
-          title: Équipe
-          ordering@: content
+        content:
           fields:
+            content:
+              unset@: true            # retire l'éditeur Markdown libre
+
+            header.intro:
+              type: textarea
+              label: Introduction
+              rows: 3
+              ordering@: header.title
+
             header.team:
               type: list
               style: vertical
@@ -18,6 +26,7 @@ form:
               btnLabel: Ajouter une personne
               collapsed: true
               sort: true
+              ordering@: header.intro
               fields:
                 .name:
                   type: text

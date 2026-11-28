@@ -8,7 +8,5 @@ items:
     text: 'Description du domaine.'
     link: /contact
     link_label: 'Nous contacter'
+intro: 'Exemple de page avec une liste répétable.'
 ---
-# Domaines
-
-Exemple de page « liste de blocs » (onglet « Blocs » dans l’admin).

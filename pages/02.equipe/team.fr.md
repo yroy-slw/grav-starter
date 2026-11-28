@@ -9,7 +9,5 @@ team:
     bio: 'Courte biographie en **Markdown**.'
   - name: 'Autre Personne'
     role: 'Collaboratrice'
+intro: 'Exemple de page avec une liste répétable.'
 ---
-# Notre équipe
-
-Exemple de page avec une liste répétable (onglet « Équipe » dans l’admin).

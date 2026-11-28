@@ -7,7 +7,5 @@ team:
     role: 'Partner'
     email: 'contact@example.com'
     bio: 'Short biography in **Markdown**.'
+intro: 'Example page with a repeatable list.'
 ---
-# Our team
-
-Example page with a repeatable list ("Équipe" tab in the admin).

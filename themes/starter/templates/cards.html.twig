@@ -2,7 +2,8 @@
 {# Liste de blocs titre + texte + lien (domaines, services, prestations...) : page.header.items #}
 {% block content %}
 <div class="l-container">
-    {{ page.content|raw }}
+    <h1>{{ page.title }}</h1>
+    {% if page.header.intro %}<p class="intro">{{ page.header.intro|nl2br }}</p>{% endif %}
     {% if page.header.items %}
     <ul class="cards">
         {% for item in page.header.items %}
