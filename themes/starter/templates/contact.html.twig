@@ -1,0 +1,35 @@
+{% extends 'partials/base.html.twig' %}
+{# Page contact : page.header.intro, page.header.offices (liste) et le formulaire défini dans l'en-tête (form:) #}
+{% block content %}
+<div class="l-container">
+    <h1>{{ page.title }}</h1>
+    {% if page.header.intro %}<p class="intro">{{ page.header.intro|nl2br }}</p>{% endif %}
+
+    <div class="contact">
+        <div class="contact__form">
+            {% if form.message and form.status == 'success' %}
+                <p class="notice notice--success" role="status">{{ form.message|t }}</p>
+            {% else %}
+                {% include 'forms/form.html.twig' %}
+            {% endif %}
+        </div>
+
+        {% if page.header.offices %}
+        <section class="contact__offices" aria-labelledby="offices-title">
+            <h2 id="offices-title">{{ 'THEME_STARTER.OFFICES'|t }}</h2>
+            <ul class="offices">
+                {% for office in page.header.offices %}
+                <li class="offices__item">
+                    <h3 class="offices__name">{{ office.name }}</h3>
+                    {% if office.address %}<address>{{ office.address|nl2br }}</address>{% endif %}
+                    {% if office.phone %}<p><a href="tel:{{ office.phone|replace({' ': ''}) }}">{{ office.phone }}</a></p>{% endif %}
+                    {% if office.email %}<p><a href="mailto:{{ office.email }}">{{ office.email }}</a></p>{% endif %}
+                    {% if office.map_url %}<p><a href="{{ office.map_url }}" rel="noopener" target="_blank">{{ 'THEME_STARTER.MAP'|t }}</a></p>{% endif %}
+                </li>
+                {% endfor %}
+            </ul>
+        </section>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

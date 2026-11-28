@@ -1,0 +1,15 @@
+# Envoi des e-mails (formulaire de contact). Par site : renseigner from / to.
+# Identifiants SMTP : jamais ici (dépôt public), mais dans user/env/<domaine>/config/plugins/email.yaml (ignoré par Git).
+enabled: true
+from: ''
+from_name: ''
+to: ''
+mailer:
+  engine: smtp
+  smtp:
+    server: mail.infomaniak.com
+    port: 587
+    encryption: tls
+    user: ''
+    password: ''
+content_type: text/html

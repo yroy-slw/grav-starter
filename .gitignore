@@ -16,6 +16,7 @@
 
 # Config par environnement contenant des secrets (SMTP, etc.) : préférer un fichier *.local.yaml ignoré
 /env/*/config/plugins/email.yaml
+!/env/localhost/config/plugins/email.yaml
 
 # Médias lourds éventuels hors Git (décommenter si besoin)
 # /pages/**/*.mp4

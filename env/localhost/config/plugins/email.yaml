@@ -1,0 +1,3 @@
+# En local : aucun e-mail envoyé. Les messages sont quand même enregistrés dans user/data/contact/.
+mailer:
+  engine: none

@@ -1,0 +1,49 @@
+# Page « contact » : introduction, bureaux (liste répétable) et formulaire.
+# Le formulaire lui-même est défini dans l'en-tête du fichier contact.<lang>.md (clé form:),
+# il n'est pas modifiable depuis l'onglet Contenu.
+title: Contact
+extends@: default
+
+form:
+  fields:
+    tabs:
+      fields:
+        content:
+          fields:
+            content:
+              unset@: true
+
+            header.intro:
+              type: textarea
+              style: vertical
+              label: Introduction
+              rows: 3
+              ordering@: header.title
+
+            header.offices:
+              type: list
+              style: vertical
+              label: Bureaux
+              btnLabel: Ajouter un bureau
+              collapsed: true
+              sort: true
+              ordering@: header.intro
+              fields:
+                .name:
+                  type: text
+                  label: Nom (ville)
+                  validate:
+                    required: true
+                .address:
+                  type: textarea
+                  label: Adresse
+                  rows: 3
+                .phone:
+                  type: text
+                  label: Téléphone
+                .email:
+                  type: email
+                  label: E-mail
+                .map_url:
+                  type: url
+                  label: Lien vers le plan (Google Maps, map.geo.admin.ch...)
