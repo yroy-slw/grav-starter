@@ -1,3 +1,7 @@
+{# Menu principal : composé dans Options du site > Menus, sinon automatique (pages visibles) #}
+{% if options.menus.main ?? false %}
+    {% include 'partials/menu.html.twig' with { zone: 'main', class: 'nav', label: 'THEME_STARTER.MAIN_NAV'|t } %}
+{% else %}
 <nav class="nav" aria-label="{{ 'THEME_STARTER.MAIN_NAV'|t }}">
     <ul>
     {% for p in pages.children.visible %}
@@ -6,7 +10,7 @@
             {% if p.children.visible|length %}
             <ul>
                 {% for c in p.children.visible %}
-                <li class="{{ c.active ? 'is-active' }}"><a href="{{ c.url }}">{{ c.menu }}</a></li>
+                <li class="{{ c.active ? 'is-active' }}"><a href="{{ c.url }}"{% if c.active %} aria-current="page"{% endif %}>{{ c.menu }}</a></li>
                 {% endfor %}
             </ul>
             {% endif %}
@@ -14,3 +18,4 @@
     {% endfor %}
     </ul>
 </nav>
+{% endif %}

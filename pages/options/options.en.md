@@ -10,4 +10,8 @@ contact:
   hours: 'Monday to Friday, 8am–12pm and 2pm–6pm'
 social: []
 footer_text: ''
+menus:
+  main: []
+  footer:
+    - page: /contact
 ---

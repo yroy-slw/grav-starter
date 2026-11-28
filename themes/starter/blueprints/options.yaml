@@ -78,5 +78,77 @@ form:
               label: Texte du pied de page
               rows: 2
 
+        menus:
+          type: tab
+          title: Menus
+          fields:
+            menus_help:
+              type: display
+              markdown: true
+              content: "Chaque zone se compose ici, pour chaque langue. **Menu principal vide = menu automatique** (pages visibles, dans l'ordre de l'arborescence)."
+            header.menus.main:
+              type: list
+              style: vertical
+              label: Menu principal
+              btnLabel: Ajouter un lien
+              collapsed: true
+              sort: true
+              fields:
+                .page:
+                  type: pages
+                  label: Page du site
+                  show_all: false
+                  show_modular: false
+                  show_root: false
+                .url:
+                  type: url
+                  label: Ou lien externe
+                  placeholder: https://
+                .label:
+                  type: text
+                  label: Libellé (vide = titre de menu de la page)
+                .children:
+                  type: list
+                  style: vertical
+                  label: Sous-menu
+                  btnLabel: Ajouter un sous-lien
+                  collapsed: true
+                  sort: true
+                  fields:
+                    .page:
+                      type: pages
+                      label: Page du site
+                      show_all: false
+                      show_modular: false
+                      show_root: false
+                    .url:
+                      type: url
+                      label: Ou lien externe
+                      placeholder: https://
+                    .label:
+                      type: text
+                      label: Libellé (vide = titre de menu de la page)
+            header.menus.footer:
+              type: list
+              style: vertical
+              label: Menu du pied de page
+              btnLabel: Ajouter un lien
+              collapsed: true
+              sort: true
+              fields:
+                .page:
+                  type: pages
+                  label: Page du site
+                  show_all: false
+                  show_modular: false
+                  show_root: false
+                .url:
+                  type: url
+                  label: Ou lien externe
+                  placeholder: https://
+                .label:
+                  type: text
+                  label: Libellé (vide = titre de menu de la page)
+
         seo:
           unset@: true

@@ -1,0 +1,27 @@
+{# Menu composé dans l'admin (Options du site > Menus), par zone et par langue.
+   Usage : {% include 'partials/menu.html.twig' with { zone: 'footer', class: 'footer-nav', label: 'Pied de page' } %} #}
+{% macro items(items) %}
+    {% for item in items %}
+        {% set target = item.page ? grav.pages.find(item.page) : null %}
+        {% set href = target ? target.url : item.url %}
+        {% set text = item.label ?: (target.menu ?? href) %}
+        {% set is_active = target and (target.active or target.activeChild) %}
+        {% for child in item.children ?? [] %}
+            {% set child_target = child.page ? grav.pages.find(child.page) : null %}
+            {% if child_target and (child_target.active or child_target.activeChild) %}{% set is_active = true %}{% endif %}
+        {% endfor %}
+        {% if href %}
+        <li class="{{ is_active ? 'is-active' }}">
+            <a href="{{ href }}"{% if target and target.active %} aria-current="page"{% endif %}{% if not target %} rel="noopener" target="_blank"{% endif %}>{{ text }}</a>
+            {% if item.children %}<ul>{{ _self.items(item.children) }}</ul>{% endif %}
+        </li>
+        {% endif %}
+    {% endfor %}
+{% endmacro %}
+
+{% set menu_items = options.menus[zone] ?? [] %}
+{% if menu_items|length %}
+<nav class="{{ class|default('menu') }}"{% if label %} aria-label="{{ label }}"{% endif %}>
+    <ul>{{ _self.items(menu_items) }}</ul>
+</nav>
+{% endif %}

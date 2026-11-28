@@ -51,6 +51,7 @@
         <div class="l-container">
             {% include 'partials/coordinates.html.twig' %}
             {% include 'partials/social.html.twig' %}
+            {% include 'partials/menu.html.twig' with { zone: 'footer', class: 'footer-nav', label: 'THEME_STARTER.FOOTER_NAV'|t } %}
             {% if options.footer_text %}<p>{{ options.footer_text|nl2br }}</p>{% endif %}
         </div>
     </footer>
