@@ -25,10 +25,12 @@ Page cachée `pages/options/options.<lang>.md` (non routable, hors menu), modèl
 coordonnées, horaires, réseaux sociaux, texte du pied de page. Le thème l'expose à tous les templates
 dans la langue active : `{{ options.contact.email }}`, `{% for link in options.social %}`.
 Partials prêts à l'emploi : `partials/coordinates.html.twig`, `partials/social.html.twig`.
-Onglet **Menus** : zones de menu composées à la main, par langue (`menus.main`, `menus.footer`),
+Page cachée **Menus** (`pages/menus/menus.<lang>.md`, modèle `menus`) : zones de menu composées à la main, par langue (`menus.main` = header, `menus.footer`),
 chaque lien = une page choisie dans une liste ou une URL externe, sous-menus possibles pour le menu principal.
 Menu principal vide = menu automatique. Afficher une zone : `{% include 'partials/menu.html.twig' with { zone: 'footer' } %}`.
 La config du thème (Admin > Thèmes) ne garde que l'identité visuelle : couleurs et logo.
+
+**Admin** : « Menus » et « Options du site » apparaissent au premier niveau de la barre latérale (déclarés dans `themes/starter/starter.php`, événement `onApiSidebarItems`).
 
 ## CSS : SCSS organisé en SMACSS
 

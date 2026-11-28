@@ -10,12 +10,4 @@ contact:
   hours: 'Du lundi au vendredi, 8h–12h et 14h–18h'
 social: []
 footer_text: ''
-menus:
-  main:
-    - page: /home
-    - page: /equipe
-    - page: /domaines
-    - page: /contact
-  footer:
-    - page: /contact
 ---
