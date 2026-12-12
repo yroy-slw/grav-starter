@@ -1,16 +1,19 @@
 #!/usr/bin/env bash
 # Vérification rapide après une mise à jour de Grav ou des plugins.
-# Usage (depuis la racine de l'installation Grav) :
-#   user/tools/check.sh                       # http://localhost:8000
-#   user/tools/check.sh http://localhost:8001
+# Usage (depuis la racine du dépôt) :
+#   tools/check.sh                       # http://localhost:8000
+#   tools/check.sh http://localhost:8001
 #
-# Pages testées : liste par défaut ci-dessous, ou une par ligne dans user/tools/check-urls.txt
+# Pages testées : liste par défaut ci-dessous, ou une par ligne dans tools/check-urls.txt
 # (format : "<chemin> <code HTTP attendu> [texte qui doit apparaître]").
 
 set -u
 BASE="${1:-http://localhost:8000}"
-ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
-URLS_FILE="$ROOT/user/tools/check-urls.txt"
+USER_DIR="$(cd "$(dirname "$0")/.." && pwd)"
+ROOT="$(dirname "$USER_DIR")"
+# Installation faite par tools/grav.sh : le cœur est à côté du dépôt
+[ -d "$ROOT/system" ] || ROOT="$ROOT/$(basename "$USER_DIR")-grav"
+URLS_FILE="$USER_DIR/tools/check-urls.txt"
 LOG="$ROOT/logs/grav.log"
 
 DEFAULT_URLS='/ 200 class="nav"

@@ -26,7 +26,7 @@ Lire aussi `SITE.md` s'il existe : règles propres au site (charte, pages, conte
 4. **Pas de nouveau plugin** sans accord explicite (sécurité : surface minimale). Préférer Twig + blueprints.
 5. **Pas de mise à jour de Grav ou des plugins** directement sur un site : d'abord dans le starter
    (`bin/gpm selfupgrade`, `bin/gpm update`), vérification, commit, puis `git pull upstream main` dans les sites.
-6. **Avant chaque commit** : `user/tools/check.sh <url>` doit finir par « Tout est OK » (code 0).
+6. **Avant chaque commit** : `tools/check.sh [url]` doit finir par « Tout est OK » (code 0).
    Si le CSS a changé : `npm run build` dans `themes/starter/` et committer `css/main.css`.
 7. Twig : toujours échapper par défaut ; `|raw` seulement pour du HTML produit par Grav (`page.content`, `|markdown`).
    Pas de Twig dans le contenu des pages (`process_twig: false`).
@@ -102,13 +102,14 @@ anti-spam `honeypot` + `cap`, process : `captcha`, `save`, `email`, `message`, `
 - Classe du body : `tpl-<modele>` (ne jamais réutiliser un nom de module comme nom de modèle sans ce préfixe).
 - Node ≥ 20.19 (`nvm use` lit `.nvmrc`) ; `npm run watch` / `npm run build` dans `themes/starter/`.
 
-## Commandes utiles (depuis la racine de l'installation Grav)
+## Commandes utiles (depuis la racine du dépôt)
 
 ```bash
-php -S localhost:8000 system/router.php   # serveur local
-bin/grav clear                            # vider le cache après modification de config/blueprints
-user/tools/check.sh http://localhost:8000 # vérification
-bin/plugin login new-user                 # créer un compte (local)
+tools/grav.sh install                     # installer le cœur de Grav dans ../<dépôt>-grav (une fois)
+tools/grav.sh serve                       # serveur local http://localhost:8000
+tools/grav.sh bin/grav clear              # vider le cache après modification de config/blueprints
+tools/check.sh                            # vérification
+tools/grav.sh bin/plugin login new-user   # créer un compte (local)
 ```
 
 ## Accessibilité et SEO (à préserver)
