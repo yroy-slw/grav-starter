@@ -1,14 +1,8 @@
-title: 'Nouveau site'
+title: 'Starter Grav CMS'
 default_lang: fr
 author:
-  name: ''
-  email: ''
+  name: null
+  email: null
 metadata:
   description: ''
-
-# Redirections 301 des anciennes URL (WordPress) vers les nouvelles. Le slash final est géré automatiquement.
-# Aussi éditable dans Admin > Configuration > Site. Exemples :
-#   '/a-propos': '/cabinet'
-#   '/en/about-us': '/firm'           # anglais : source AVEC /en, cible SANS /en (Grav l'ajoute)
-#   '/category/actualites/(.*)': '/actualites/$1'
-redirects: {}
+redirects: {  }
