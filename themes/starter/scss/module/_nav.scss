@@ -1,5 +1,8 @@
-.nav {
-  ul {
+// Menu principal : partials/navigation.html.twig et partials/menu.html.twig (bloc « grav-nav »)
+@use '../settings/variables' as *;
+
+.#{$grav}-nav {
+  &__list {
     display: flex;
     gap: 1rem;
     margin: 0;
@@ -7,11 +10,16 @@
     list-style: none;
   }
 
-  ul ul {
+  &__sublist {
     display: none;
   }
 
-  a {
+  &__link {
     text-decoration: none;
+  }
+
+  // État : page courante ou parente de la page courante
+  &__item.is-active > &__link {
+    font-weight: 700;
   }
 }

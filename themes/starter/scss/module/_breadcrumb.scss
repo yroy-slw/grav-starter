@@ -1,0 +1,30 @@
+@use '../settings/variables' as *;
+
+// Fil d'Ariane : partials/breadcrumb.html.twig
+.#{$grav}-breadcrumb {
+  margin-bottom: var(--space);
+  font-size: 0.875rem;
+
+  &__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  &__link {
+    text-decoration: none;
+  }
+
+  &__separator {
+    opacity: 0.6;
+  }
+}

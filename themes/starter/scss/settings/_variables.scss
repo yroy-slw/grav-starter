@@ -1,4 +1,8 @@
 // Variables Sass : valeurs de compilation (espacements, tailles, points de rupture)
+// Espace de noms de toutes les classes du thème : .#{$grav}-l-header => .grav-l-header
+// (à changer aussi dans les gabarits Twig, où le préfixe est écrit en dur)
+$grav: 'grav';
+
 $container-width: 72rem;
 $space: 1.5rem;
 $font-body: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;

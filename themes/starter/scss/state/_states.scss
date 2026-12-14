@@ -1,8 +1,5 @@
-// États : appliqués par les templates ou le JS, toujours préfixés is- / has-
-.is-active > a {
-  font-weight: 700;
-}
-
+// États : appliqués par les templates ou le JS, toujours préfixés is- / has-.
+// Le style d'un état propre à un module se déclare dans le module (.grav-nav__item.is-active).
 .is-hidden {
   display: none !important;
 }

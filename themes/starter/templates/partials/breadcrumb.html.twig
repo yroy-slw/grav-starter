@@ -1,0 +1,33 @@
+{# Fil d'Ariane (sans plugin) : accueil > parents > page courante. Masqué sur l'accueil. #}
+{% macro trail(p, is_current = false) %}
+    {# Remonte récursivement jusqu'à la racine #}
+    {% if p.parent and p.parent.route != '/' %}
+        {{ _self.trail(p.parent) }}
+    {% endif %}
+
+    {# Ignore les dossiers non routables (modulaires, _slug) #}
+    {% if p.routable %}
+        {% if is_current %}
+            <li class="grav-breadcrumb__item" aria-current="page">{{ p.menu }}</li>
+        {% else %}
+            <li class="grav-breadcrumb__item">
+                <a class="grav-breadcrumb__link" href="{{ p.url }}">{{ p.menu }}</a>
+                <span class="grav-breadcrumb__separator" aria-hidden="true">›</span>
+            </li>
+        {% endif %}
+    {% endif %}
+{% endmacro %}
+
+{% if not page.home %}
+<div class="grav-l-container">
+    <nav class="grav-breadcrumb" aria-label="{{ 'THEME_STARTER.BREADCRUMB'|t }}">
+        <ol class="grav-breadcrumb__list">
+            <li class="grav-breadcrumb__item">
+                <a class="grav-breadcrumb__link" href="{{ home_url }}">{{ 'THEME_STARTER.HOME'|t }}</a>
+                <span class="grav-breadcrumb__separator" aria-hidden="true">›</span>
+            </li>
+            {{ _self.trail(page, true) }}
+        </ol>
+    </nav>
+</div>
+{% endif %}

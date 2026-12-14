@@ -1,10 +1,13 @@
-.logo {
+// Logo du site (image réglée dans l'admin, sinon titre) : partials/logo.html.twig
+@use '../settings/variables' as *;
+
+.#{$grav}-logo {
   margin-right: auto;
-  font-weight: 700;
   color: inherit;
+  font-weight: 700;
   text-decoration: none;
 
-  img {
+  &__img {
     width: auto;
     max-height: 3rem;
   }

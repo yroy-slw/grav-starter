@@ -89,18 +89,29 @@ Lire aussi `SITE.md` s'il existe : règles propres au site (charte, pages, conte
 - Options : champ `header.<nom>` dans `blueprints/options.yaml`, valeur FR/EN dans `pages/options/options.<lang>.md`,
   lecture `options.<nom>`.
 - Zone de menu : bloc `header.menus.<zone>` dans `blueprints/menus.yaml` (copier `footer`), puis
-  `{% include 'partials/menu.html.twig' with { zone: '<zone>', class: '…', label: '…' } %}`.
+  `{% include 'partials/menu.html.twig' with { zone: '<zone>', class: 'grav-…', label: '…' } %}`.
+  `class` = bloc BEM : le menu génère `<bloc>__list`, `__item`, `__link`, `__sublist` (+ état `.is-active`).
 
 ### Formulaire
 Défini dans l'en-tête de la page (`form:`), libellés = clés de traduction, `id:` sur chaque champ (labels liés),
 anti-spam `honeypot` + `cap`, process : `captcha`, `save`, `email`, `message`, `reset`. Voir `pages/04.contact/`.
 
 ### CSS (SMACSS)
-- `settings/` variables et mixins (`@include mq(md)`), `base/` éléments nus, `layout/` préfixe `.l-`,
-  `module/` composants (BEM léger : `.team`, `.team__name`), `state/` préfixes `.is-` / `.has-`,
+- **Espace de noms `grav-`** sur toutes les classes du thème (`$grav` dans `settings/_variables.scss`,
+  écrit `.#{$grav}-team` en SCSS et `grav-team` en dur dans les gabarits). Pas sur les états `is-` / `has-`.
+- `settings/` variables et mixins (`@include mq(md)`), `base/` éléments nus, `layout/` préfixe `.grav-l-`,
+  `module/` composants (BEM : `.grav-team`, `.grav-team__name`), `state/` préfixes `.is-` / `.has-`,
   `theme/` variables CSS `:root`.
-- Classe du body : `tpl-<modele>` (ne jamais réutiliser un nom de module comme nom de modèle sans ce préfixe).
+- BEM strict : un module ne cible que ses classes `bloc__element--modificateur` (pas d'id, pas de `.bloc a`).
+  Seule exception : un état SMACSS sur un élément (`.grav-nav__item.is-active > .grav-nav__link`).
+- Un fichier = un bloc, écrit une seule fois (`.#{$grav}-nav { … }`) ; éléments et modificateurs imbriqués
+  avec `&` : `&__list`, `&__item`, `&--active`, `&:hover`. Indentation 2 espaces.
+- Classe du body : `grav-tpl-<modele>` (ne jamais réutiliser un nom de module comme nom de modèle sans ce préfixe).
 - Node ≥ 20.19 (`nvm use` lit `.nvmrc`) ; `npm run watch` / `npm run build` dans `themes/starter/`.
+
+### Indentation
+`.editorconfig` fait foi : 2 espaces (SCSS, YAML, JS, shell), 4 espaces (Twig, HTML, PHP), LF, UTF-8.
+VS Code : installer les extensions recommandées (`.vscode/extensions.json`).
 
 ## Commandes utiles (depuis la racine du dépôt)
 
