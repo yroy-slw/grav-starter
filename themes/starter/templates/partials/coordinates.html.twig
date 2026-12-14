@@ -1,17 +1,17 @@
 {# Coordonnées globales (page « Options du site », traduite). Réutilisable : {% include 'partials/coordinates.html.twig' %} #}
 {% set contact = options.contact ?? {} %}
 {% if contact.company or contact.street or contact.city or contact.phone or contact.email %}
-<div class="coordinates">
-    {% if contact.company %}<p class="coordinates__company">{{ contact.company }}</p>{% endif %}
+<div class="grav-coordinates">
+    {% if contact.company %}<p class="grav-coordinates__company">{{ contact.company }}</p>{% endif %}
     {% if contact.street or contact.city %}
-    <address class="coordinates__address">
+    <address class="grav-coordinates__address">
         {% if contact.street %}{{ contact.street }}<br>{% endif %}
         {{ contact.postal_code }} {{ contact.city }}
     </address>
     {% endif %}
-    {% if contact.phone %}<p><a href="tel:{{ contact.phone|replace({' ': ''}) }}">{{ contact.phone }}</a></p>{% endif %}
-    {% if contact.email %}<p><a href="mailto:{{ contact.email }}">{{ contact.email }}</a></p>{% endif %}
-    {% if contact.hours %}<p class="coordinates__hours">{{ contact.hours|nl2br }}</p>{% endif %}
-    {% if contact.map_url %}<p><a href="{{ contact.map_url }}" rel="noopener" target="_blank">{{ 'THEME_STARTER.MAP'|t }}</a></p>{% endif %}
+    {% if contact.phone %}<p class="grav-coordinates__line"><a href="tel:{{ contact.phone|replace({' ': ''}) }}">{{ contact.phone }}</a></p>{% endif %}
+    {% if contact.email %}<p class="grav-coordinates__line"><a href="mailto:{{ contact.email }}">{{ contact.email }}</a></p>{% endif %}
+    {% if contact.hours %}<p class="grav-coordinates__hours">{{ contact.hours|nl2br }}</p>{% endif %}
+    {% if contact.map_url %}<p class="grav-coordinates__line"><a href="{{ contact.map_url }}" rel="noopener" target="_blank">{{ 'THEME_STARTER.MAP'|t }}</a></p>{% endif %}
 </div>
 {% endif %}

@@ -1,0 +1,28 @@
+# Règles d'indentation communes à tous les éditeurs (https://editorconfig.org)
+# VS Code : extension « EditorConfig for VS Code » (recommandée dans .vscode/extensions.json)
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 2
+
+# Gabarits HTML / Twig : 4 espaces
+[*.{twig,html}]
+indent_size = 4
+
+# PHP (PSR-12) : 4 espaces
+[*.php]
+indent_size = 4
+
+# Markdown : deux espaces en fin de ligne = saut de ligne, ne pas les supprimer
+[*.md]
+trim_trailing_whitespace = false
+
+# CSS compilé et fichiers générés : ne pas toucher
+[{themes/*/css/main.css,package-lock.json}]
+insert_final_newline = unset
+trim_trailing_whitespace = unset

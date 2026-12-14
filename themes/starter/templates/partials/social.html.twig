@@ -1,9 +1,9 @@
 {# Liens réseaux sociaux (page « Options du site »). Réutilisable : {% include 'partials/social.html.twig' %} #}
 {% set social = options.social ?? [] %}
 {% if social|length %}
-<ul class="social">
+<ul class="grav-social">
     {% for link in social %}
-    <li><a href="{{ link.url }}" rel="noopener" target="_blank">{{ link.label }}</a></li>
+    <li class="grav-social__item"><a class="grav-social__link" href="{{ link.url }}" rel="noopener" target="_blank">{{ link.label }}</a></li>
     {% endfor %}
 </ul>
 {% endif %}

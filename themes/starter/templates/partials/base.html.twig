@@ -17,19 +17,19 @@
     {# Couleurs réglées dans l'admin : après le CSS pour qu'elles l'emportent #}
     {% set hex = '/^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/' %}
     <style>
-      :root {
-        {% for name, value in theme_var('colors')|default({}) %}{% if value matches hex %}--color-{{ name|replace({'background': 'bg'}) }}: {{ value }};
-        {% endif %}{% endfor %}
-      }
+        :root {
+            {% for name, value in theme_var('colors')|default({}) %}{% if value matches hex %}--color-{{ name|replace({'background': 'bg'}) }}: {{ value }};
+            {% endif %}{% endfor %}
+        }
     </style>
     {{ assets.js()|raw }}
 </head>
-<body class="tpl-{{ page.template }} {{ page.header.body_classes }}">
-    <a class="skip-link" href="#contenu">{{ 'THEME_STARTER.SKIP_TO_CONTENT'|t }}</a>
+<body class="grav-tpl-{{ page.template }} {{ page.header.body_classes }}">
+    <a class="grav-skip-link" href="#contenu">{{ 'THEME_STARTER.SKIP_TO_CONTENT'|t }}</a>
 
 {% block header %}
-    <header class="l-header">
-        <div class="l-container l-header__inner">
+    <header class="grav-l-header">
+        <div class="grav-l-container grav-l-header__inner">
             {% include 'partials/logo.html.twig' %}
             {% include 'partials/navigation.html.twig' %}
             {% include 'partials/langswitcher.html.twig' %}
@@ -37,9 +37,10 @@
     </header>
 {% endblock %}
 
-    <main id="contenu" class="l-main">
+    <main id="contenu" class="grav-l-main">
+        {% include 'partials/breadcrumb.html.twig' %}
     {% block content %}
-        <div class="l-container">
+        <div class="grav-l-container">
             {% include 'partials/messages.html.twig' %}
             {{ page.content|raw }}
         </div>
@@ -47,11 +48,11 @@
     </main>
 
 {% block footer %}
-    <footer class="l-footer">
-        <div class="l-container">
+    <footer class="grav-l-footer">
+        <div class="grav-l-container">
             {% include 'partials/coordinates.html.twig' %}
             {% include 'partials/social.html.twig' %}
-            {% include 'partials/menu.html.twig' with { zone: 'footer', class: 'footer-nav', label: 'THEME_STARTER.FOOTER_NAV'|t } %}
+            {% include 'partials/menu.html.twig' with { zone: 'footer', class: 'grav-footer-nav', label: 'THEME_STARTER.FOOTER_NAV'|t } %}
             {% if options.footer_text %}<p>{{ options.footer_text|nl2br }}</p>{% endif %}
         </div>
     </footer>

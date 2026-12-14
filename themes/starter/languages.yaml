@@ -1,6 +1,8 @@
 fr:
   THEME_STARTER:
     SKIP_TO_CONTENT: Aller au contenu
+    BREADCRUMB: Fil d'Ariane
+    HOME: Accueil
     MAIN_NAV: Navigation principale
     FOOTER_NAV: Liens de pied de page
     LANGUAGES: Langues
@@ -21,6 +23,8 @@ fr:
 en:
   THEME_STARTER:
     SKIP_TO_CONTENT: Skip to content
+    BREADCRUMB: Breadcrumb
+    HOME: Home
     MAIN_NAV: Main navigation
     FOOTER_NAV: Footer links
     LANGUAGES: Languages

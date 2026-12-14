@@ -1,4 +1,7 @@
-.skip-link {
+// Lien d'évitement « Aller au contenu », visible au focus clavier
+@use '../settings/variables' as *;
+
+.#{$grav}-skip-link {
   position: absolute;
   left: -999px;
 

@@ -1,9 +1,10 @@
 // Point d'entrée : compile vers ../css/main.css (npm run build / npm run watch)
 // Organisation SMACSS : https://smacss.com
+// Toutes les classes sont préfixées par l'espace de noms $grav (settings/_variables.scss) : .grav-l-header, .grav-nav
 //   settings  variables et mixins Sass (ne génèrent pas de CSS)
 //   base      éléments HTML nus (pas de classes)
-//   layout    grandes zones de page, préfixe .l-
-//   module    composants réutilisables, nommés par module (.team, .team__name)
+//   layout    grandes zones de page, préfixe .grav-l-
+//   module    composants réutilisables, en BEM (.grav-team, .grav-team__name)
 //   state     états, préfixe .is- / .has-
 //   theme     variables CSS pilotées par l'admin (couleurs) et habillage du site
 
@@ -19,6 +20,7 @@
 @use 'module/logo';
 @use 'module/nav';
 @use 'module/langswitcher';
+@use 'module/breadcrumb';
 @use 'module/team';
 @use 'module/cards';
 @use 'state/states';

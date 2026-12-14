@@ -1,5 +1,8 @@
-.langswitcher {
-  ul {
+// Sélecteur de langue : partials/langswitcher.html.twig
+@use '../settings/variables' as *;
+
+.#{$grav}-langswitcher {
+  &__list {
     display: flex;
     gap: 0.5rem;
     margin: 0;
@@ -7,11 +10,11 @@
     list-style: none;
   }
 
-  a {
+  &__link {
     text-decoration: none;
-  }
 
-  [aria-current] {
-    font-weight: 700;
+    &[aria-current] {
+      font-weight: 700;
+    }
   }
 }
